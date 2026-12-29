@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b52">
+<title>STUDY WITH RAJASM1203 | Free Competitive Exam Preparation</title>
+<style>
+:root{--navy:#102b52;--blue:#1769aa;--sky:#eaf4ff;--ink:#17243a;--muted:#64748b;--line:#dbe5f0;--gold:#ffbf47}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Devanagari",Arial,sans-serif;color:var(--ink);background:#f5f8fc}
+header{background:linear-gradient(120deg,#102b52,#1769aa);color:white;padding:20px max(5vw,18px)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.brand{font-weight:850;font-size:clamp(19px,3vw,28px)}.tag{color:#d7eaff;font-size:13px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.nav button,.btn{border:0;border-radius:9px;padding:10px 14px;background:#fff;color:var(--navy);font-weight:700;cursor:pointer}.nav button.active,.btn.primary{background:var(--gold);color:#17243a}
+.hero{padding:34px max(5vw,18px);background:linear-gradient(120deg,#eaf4ff,#fff)}.hero h1{font-size:clamp(27px,4vw,42px);margin:0 0 8px;color:var(--navy)}.hero p{max-width:720px;color:#4a5c73;line-height:1.6}
+.wrap{max-width:1120px;margin:auto;padding:22px max(4vw,14px)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 4px 18px #102b520b}
+.card h3{margin:8px 0;color:var(--navy)}.muted{color:var(--muted);font-size:14px}.pill{display:inline-block;background:var(--sky);color:var(--blue);border-radius:30px;padding:5px 10px;font-size:12px;font-weight:700}
+.section{display:none}.section.active{display:block}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{background:var(--sky);color:var(--blue)}
+input,select{padding:11px;border:1px solid var(--line);border-radius:9px;max-width:100%;width:100%;margin:5px 0 12px}label{font-size:14px;font-weight:650}.question{padding:16px 0;border-bottom:1px solid var(--line)}.option{display:block;margin:9px 0;font-weight:450}.result{background:#eaf8f0;padding:14px;border-radius:10px;margin-top:14px}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:13px}a{color:var(--blue)}
+</style></head><body>
+<header><div class="top"><div><div class="brand">📘 STUDY WITH RAJASM1203</div><div class="tag">Learn Today • Succeed Tomorrow</div></div><span class="pill">Hindi + English | Free Learning</span></div>
+<nav class="nav"><button class="active" data-tab="home">Home</button><button data-tab="exams">Exams</button><button data-tab="tests">Mock Tests</button><button data-tab="study">Study Material</button><button data-tab="current">Current Affairs</button><button data-tab="admin">Admin</button></nav></header>
+<section class="hero"><h1>भारत की प्रतियोगी परीक्षाओं की तैयारी, एक ही मंच पर</h1><p>Railway, SSC, Bihar Police, BPSC, Banking और Defence परीक्षाओं के लिए मुफ्त नोट्स, अभ्यास प्रश्न, मॉक टेस्ट और परीक्षा उपयोगी अध्ययन सामग्री।</p><div class="actions"><button class="btn primary" onclick="show('tests')">मॉक टेस्ट शुरू करें</button><button class="btn" onclick="show('study')">नोट्स देखें</button></div></section>
+<main class="wrap">
+<section id="home" class="section active"><h2>अपनी तैयारी शुरू करें</h2><div class="grid" id="homeCards"></div></section>
+<section id="exams" class="section"><h2>परीक्षा श्रेणियाँ</h2><div class="grid" id="examCards"></div></section>
+<section id="tests" class="section"><h2>ऑनलाइन अभ्यास टेस्ट</h2><p class="muted">डेमो टेस्ट में तुरंत स्कोर और सही उत्तर देखें।</p><div class="card"><label>टेस्ट चुनें</label><select id="testSelect"><option value="gk">General Knowledge – Demo</option><option value="constitution">भारतीय संविधान – Demo</option></select><button class="btn primary" onclick="startTest()">टेस्ट शुरू करें</button><div id="quiz"></div></div></section>
+<section id="study" class="section"><h2>नोट्स और अध्ययन सामग्री</h2><div class="grid">
+<article class="card"><span class="pill">Polity</span><h3>भारतीय संविधान</h3><p class="muted">संविधान निर्माण, प्रस्तावना, अनुच्छेद, मौलिक अधिकार, कर्तव्य और संशोधन।</p><p>PDF/नोट्स एडमिन द्वारा प्रकाशित किए जाएंगे।</p></article>
+<article class="card"><span class="pill">History</span><h3>इतिहास</h3><p class="muted">प्राचीन, मध्यकालीन और आधुनिक भारत।</p></article>
+<article class="card"><span class="pill">General Science</span><h3>सामान्य विज्ञान</h3><p class="muted">भौतिकी, रसायन विज्ञान और जीव विज्ञान।</p></article>
+<article class="card"><span class="pill">Geography</span><h3>भूगोल</h3><p class="muted">भारत एवं विश्व का भूगोल।</p></article></div></section>
+<section id="current" class="section"><h2>Current Affairs</h2><div class="card"><p>यहाँ दैनिक/मासिक करंट अफेयर्स लेख और PDF प्रकाशित किए जा सकते हैं।</p><p class="muted">प्रकाशन से पहले समाचारों और तिथियों की तथ्य-जाँच करें।</p></div></section>
+<section id="admin" class="section"><h2>Admin – सामग्री प्रबंधन</h2><div class="card"><p class="muted">यह डेमो है। यहाँ जोड़ी गई सामग्री केवल इसी ब्राउज़र में सेव होगी। सुरक्षित एडमिन लॉगिन और ऑनलाइन सर्वर अभी जोड़ना बाकी है।</p><label>नोट/लिंक का शीर्षक</label><input id="materialTitle" placeholder="जैसे भारतीय संविधान PDF"><label>PDF या वीडियो का URL</label><input id="materialUrl" placeholder="https://..."><button class="btn primary" onclick="addMaterial()">सामग्री जोड़ें</button><div id="materials"></div></div></section>
+</main><footer>© 2026 STUDY WITH RAJASM1203 • Free Educational Learning Platform</footer>
+<script>
+const exams=['Railway','SSC','Bihar Police','BPSC','Banking','Defence','General Competition'];
+function card(name,desc){return '<article class="card"><span class="pill">Exam Preparation</span><h3>'+name+'</h3><p class="muted">'+desc+'</p><div class="actions"><button class="btn" onclick="show(\\'tests\\')">Practice</button><button class="btn" onclick="show(\\'study\\')">Notes</button></div></article>'}
+document.getElementById('homeCards').innerHTML=exams.slice(0,4).map(x=>card(x,'अध्ययन सामग्री और अभ्यास टेस्ट')).join('');
+document.getElementById('examCards').innerHTML=exams.map(x=>card(x,'Syllabus • Notes • Mock Tests')).join('');
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+const banks={gk:[['भारत की राजधानी क्या है?',['मुंबई','नई दिल्ली','कोलकाता','चेन्नई'],1],['भारतीय संविधान कब लागू हुआ?',['15 अगस्त 1947','26 जनवरी 1950','26 नवंबर 1949','2 अक्टूबर 1950'],1],['सौरमंडल का सबसे बड़ा ग्रह कौन है?',['पृथ्वी','मंगल','बृहस्पति','शुक्र'],2]],constitution:[['भारतीय संविधान कब अंगीकृत किया गया?',['15 अगस्त 1947','26 नवंबर 1949','26 जनवरी 1950','2 अक्टूबर 1950'],1],['मौलिक अधिकार संविधान के किस भाग में हैं?',['भाग II','भाग III','भाग IV','भाग IVA'],1]]};
+function startTest(){let qs=banks[document.getElementById('testSelect').value],out='<form id="quizForm">';qs.forEach((q,i)=>{out+='<div class="question"><b>'+(i+1)+'. '+q[0]+'</b>';q[1].forEach((o,j)=>out+='<label class="option"><input style="width:auto;margin:0 7px 0 0" type="radio" name="q'+i+'" value="'+j+'">'+o+'</label>');out+='</div>'});out+='<button type="button" class="btn primary" onclick="grade()">जमा करें</button></form><div id="score"></div>';document.getElementById('quiz').innerHTML=out;window.activeQs=qs}
+function grade(){let score=0;activeQs.forEach((q,i)=>{let a=document.querySelector('input[name=q'+i+']:checked');if(a&&+a.value===q[2])score++});document.getElementById('score').innerHTML='<div class="result"><b>आपका स्कोर: '+score+'/'+activeQs.length+'</b><p>सही उत्तर: '+activeQs.map((q,i)=>(i+1)+'. '+q[1][q[2]]).join('<br>')+'</p></div>'}
+function addMaterial(){let t=document.getElementById('materialTitle').value.trim(),u=document.getElementById('materialUrl').value.trim();if(!t||!u){alert('शीर्षक और URL भरें');return}let arr=JSON.parse(localStorage.getItem('sw_materials')||'[]');arr.push({t,u});localStorage.setItem('sw_materials',JSON.stringify(arr));renderMaterials()}
+function renderMaterials(){let arr=JSON.parse(localStorage.getItem('sw_materials')||'[]');document.getElementById('materials').innerHTML=arr.map(x=>'<p>📄 <a href="'+x.u.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">'+x.t.replace(/</g,'&lt;')+'</a></p>').join('')}renderMaterials();
+</script></body></html>
